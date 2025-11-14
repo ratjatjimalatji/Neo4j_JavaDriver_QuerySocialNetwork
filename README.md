@@ -1,27 +1,25 @@
 ## 1. Add dependency to  POM File
-
+Adding the java driver dependency to the pom.xml file allows the Java application to communicate with the active Neo4J instance. 
 ## 2. Create local instance on Neo4J and populate with data
 load persons.csv & follow.csv into the import database. 
 ### Execute the following commands in NEo4j terminal:
-LOAD CSV WITH HEADERS FROM 'file:///persons.csv' AS row
-CREATE (:Person {id: toInteger(row.ID), name: row.name});
+Command to load persons csv: 
+LOAD CSV WITH HEADERS FROM 'file:///persons.csv' AS row CREATE (:Person {id: toInteger(row.ID), name: row.name});
 
-LOAD CSV WITH HEADERS FROM 'file:///follows.csv' AS row
-MATCH (a:Person {name: row.person}), (b:Person {name: row.follows})
-CREATE (a)-[:FOLLOWS]->(b);
+Command to load follows csv: LOAD CSV WITH HEADERS FROM 'file:///follows.csv' AS row MATCH (a:Person {name: row.person}), (b:Person {name: row.follows}) CREATE (a)-[:FOLLOWS]->(b);
 
-### Test import:
-match (n) return (n)
+### Commands to test imports:
+Command to test if persons csv was imported correctly: match (n) return (n)
 
-MATCH p=()-[]->() RETURN p;
+Command to test if follows csv was imported correctly: MATCH p=()-[]->() RETURN p;
 
 
-## 4. Connect to local instance
+## 3. Connect to local instance
 Reminder: The CYPHER queries will execute the active local instance
 
-## 5. code
+## 4. code
 
-$$ 6. Output 
+## 5. Output 
 <img width="975" height="454" alt="image" src="https://github.com/user-attachments/assets/80e63b3a-4d8a-4f36-826b-896c0c9e9e86" />
 
 
